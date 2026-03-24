@@ -1,0 +1,44 @@
+<section class="card">
+  <h2>Ejercicio 3: <code>computed()</code> con calculadora</h2>
+  <p>
+    Ejemplo base de la guía: <code>subtotal</code>, <code>total</code>,
+    <code>descuento</code> y <code>totalConDescuento</code> se recalculan solos.
+  </p>
+
+  <div class="grid">
+    <label>
+      Precio
+      <input
+        type="number"
+        [value]="precio()"
+        (input)="setPrecio($any($event.target).value)"
+      />
+    </label>
+
+    <label>
+      Cantidad
+      <input
+        type="number"
+        [value]="cantidad()"
+        (input)="setCantidad($any($event.target).value)"
+      />
+    </label>
+
+    <label>
+      Impuesto (0.19 = 19%)
+      <input
+        type="number"
+        step="0.01"
+        [value]="impuesto()"
+        (input)="setImpuesto($any($event.target).value)"
+      />
+    </label>
+  </div>
+
+  <div class="results">
+    <p><strong>Subtotal:</strong> {{ subtotal().toFixed(2) }}</p>
+    <p><strong>Total:</strong> {{ total().toFixed(2) }}</p>
+    <p><strong>Descuento:</strong> {{ (descuento() * 100).toFixed(0) }}%</p>
+    <p><strong>Total con descuento:</strong> {{ totalConDescuento().toFixed(2) }}</p>
+  </div>
+</section>

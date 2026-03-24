@@ -1,0 +1,28 @@
+<section class="card">
+  <h2>Ejercicio 4: <code>effect()</code> logger</h2>
+  <p>
+    Ejemplo base de la guía: cada cambio del nombre dispara un efecto secundario.
+    Puedes verlo en consola y en el historial.
+  </p>
+
+  <label>
+    Nombre:
+    <input
+      type="text"
+      [value]="nombre()"
+      (input)="nombre.set($any($event.target).value)"
+      placeholder="Escribe un nombre"
+    />
+  </label>
+
+  <p><strong>Hola, {{ nombre() || '...' }}</strong></p>
+  <button type="button" (click)="limpiar()">Limpiar historial</button>
+
+  <div class="panel">
+    @for (item of historial(); track $index) {
+      <p><code>{{ item.hora }}</code> - {{ item.mensaje }}</p>
+    } @empty {
+      <p class="empty">Aun no hay cambios.</p>
+    }
+  </div>
+</section>

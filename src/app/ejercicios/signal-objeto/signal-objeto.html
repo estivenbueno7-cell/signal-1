@@ -1,0 +1,18 @@
+<section class="card">
+  <h2>Ejercicio 2: <code>signal()</code> con objeto</h2>
+  <p>Ejemplo base de la guía: actualizar un objeto de forma inmutable con <code>update()</code> + spread.</p>
+
+  <div class="usuario">
+    <p><strong>Nombre:</strong> {{ usuario().nombre }}</p>
+    <p><strong>Email:</strong> {{ usuario().email }}</p>
+    <p><strong>Rol:</strong> {{ usuario().rol }}</p>
+  </div>
+
+  <div class="actions">
+    @for (rol of roles; track rol) {
+      <button type="button" (click)="cambiarRol(rol)">
+        Cambiar a {{ rol }}
+      </button>
+    }
+  </div>
+</section>

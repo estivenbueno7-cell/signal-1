@@ -1,0 +1,26 @@
+<div class="app-layout">
+  <aside class="sidebar">
+    <h1>Guía de Angular Signals</h1>
+    <p>Ejercicios básicos para estudiantes</p>
+
+    <a
+      class="menu-link"
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      Inicio
+    </a>
+
+    @for (item of ejercicios; track item.ruta) {
+      <a class="menu-link" [routerLink]="item.ruta" routerLinkActive="active">
+        <span class="menu-title">{{ item.titulo }}</span>
+        <span class="menu-description">{{ item.descripcion }}</span>
+      </a>
+    }
+  </aside>
+
+  <main class="content">
+    <router-outlet />
+  </main>
+</div>

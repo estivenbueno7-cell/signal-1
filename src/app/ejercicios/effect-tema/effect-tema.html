@@ -1,0 +1,17 @@
+<section class="card">
+  <h2>Ejercicio 5: <code>effect()</code> + localStorage</h2>
+  <p>
+    Ejemplo base de la guía: el efecto sincroniza el tema con APIs del navegador.
+  </p>
+
+  <p><strong>Tema actual:</strong> {{ tema() }}</p>
+
+  <button type="button" (click)="alternarTema()">
+    Cambiar a {{ tema() === 'claro' ? 'oscuro' : 'claro' }}
+  </button>
+
+  <p class="note">
+    Este ejercicio guarda <code>tema</code> en <code>localStorage</code> y aplica la clase
+    <code>dark-theme</code> al <code>body</code>.
+  </p>
+</section>
